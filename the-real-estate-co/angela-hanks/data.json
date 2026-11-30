@@ -15,7 +15,7 @@
   "social": {
     "instagram": "angelahanks_realtor",
     "tiktok": "",
-    "facebook": "The-Real-Estate-Co--NC/VA-824326597427143",
+    "facebook": "AngelaMechelleHanks",
     "linkedin": "angela-mechelle-hanks-174687107",
     "twitter": "",
     "youtube": "UC7UCJsWWtfN11DK4dWKsOGw"
@@ -90,9 +90,11 @@
     }
   ],
   "isRealtor": true,
+  "trialExpires": "",
   "calendlyUrl": "",
   "bookingLabel": "Book a Time",
   "address": "PO Box 248, Oxford, NC 27565",
+  "mailingAddress": "",
   "photoFile": "photo.jpg",
   "accessToken": "kamhxcwg",
   "brand": "biz-the-real-estate-co",
