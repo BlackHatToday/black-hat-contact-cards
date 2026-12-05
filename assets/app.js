@@ -1013,6 +1013,8 @@
   // line for 60 days. data.json: "showFeatures": false hides the button;
   // "featuresVideo": false hides just the video. Fully self-guarded.
   const FEATURES_VIDEO = '/assets/card-tour.mp4';
+  // Realtor cards (isRealtor:true) play the realtor tour instead; listings and per-home QR codes are shown there.
+  const REALTOR_VIDEO = '/assets/realtor-card-tour.mp4';
   const FEATURES = [
     { title: 'Share with a tap', text: 'Tap your card to any phone and your page opens — no app needed. Your QR code works the same way for anyone nearby.' },
     { title: 'Save to Contacts', text: 'One tap adds you to someone\'s phone with every number, email and address already filled in.' },
@@ -1041,7 +1043,8 @@
       const btn = document.createElement('button');
       btn.type = 'button'; btn.id = 'featuresBtn'; btn.className = 'features-btn';
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>What your card can do</span>' + (FEATURES.some(isNew) ? '<em class="features-new">New</em>' : '');
-      const showVideo = d.featuresVideo !== false && FEATURES_VIDEO;
+      const videoSrc = d.isRealtor ? REALTOR_VIDEO : FEATURES_VIDEO;
+      const showVideo = d.featuresVideo !== false && videoSrc;
       const overlay = document.createElement('div');
       overlay.className = 'qr-modal-overlay features-overlay';
       overlay.innerHTML = '<div class="features-modal" role="dialog" aria-modal="true" aria-label="What your card can do">' +
@@ -1053,7 +1056,7 @@
       const video = overlay.querySelector('.features-video');
       if (video) {
         video.addEventListener('error', () => { video.style.display = 'none'; }, true);
-        video.setAttribute('src', FEATURES_VIDEO);
+        video.setAttribute('src', videoSrc);
       }
       const close = () => { overlay.classList.remove('open'); if (video) { try { video.pause(); } catch (e) {} } };
       btn.addEventListener('click', () => overlay.classList.add('open'));
