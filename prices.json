@@ -1,0 +1,37 @@
+{
+  "_note": "The ONE place prices live. pricing.html reads this file. Edit a number here and the page updates. Printed letters keep a snapshot, so reprint them if these change.",
+  "updated": "2026-12-05",
+  "contact": { "phone": "(919) 594-7639", "email": "BlackHatToday@Gmail.com", "requestUrl": "/my-contact-info-form.html" },
+  "views": {
+    "standard": {
+      "label": "Personal & Business",
+      "subtitle": "Straightforward pricing for the card itself, plus an optional path for anyone who knows they'll need frequent updates.",
+      "sections": [
+        { "title": "The Card", "tagline": "One-time purchase, yours to keep",
+          "rows": [ { "label": "Personal Card", "price": "$25" }, { "label": "Business Card", "price": "$50" } ],
+          "bullets": [ "Includes 2 free updates — plenty for the occasional new phone number or job title", "No expiration, no recurring cost, works for as long as you want it to" ] },
+        { "title": "Ongoing Support (Optional)", "tagline": "For anyone who knows they'll be back often",
+          "rows": [ { "label": "Personal — per year", "price": "$15/yr" }, { "label": "Business — per year", "price": "$30/yr" } ],
+          "bullets": [ "5 updates per quarter (20/year) — enough for regular use without needing to count", "Need more in a given quarter? Extra updates are just $5 each, same as pay-as-you-go" ] },
+        { "title": "Pay-As-You-Go", "tagline": "For anyone past their 2 free updates, without a subscription",
+          "rows": [ { "label": "Per update", "price": "$5" } ],
+          "bullets": [ "No commitment — pay only when you actually need a change", "If you're updating more than 3 times a year, the annual subscription is the better deal" ] }
+      ]
+    },
+    "realtors": {
+      "label": "Realtors",
+      "subtitle": "Built around how realtors actually use their card — listings that turn over often, and updates that come with the territory.",
+      "sections": [
+        { "title": "The Card", "tagline": "One-time purchase, yours to keep",
+          "rows": [ { "label": "Business Card", "price": "$50" } ],
+          "bullets": [ "Includes 2 free updates and up to 5 linked listings out of the gate", "No expiration, no recurring cost — the Realtor Support tier below is entirely optional" ] },
+        { "title": "Realtor Support (Optional)", "tagline": "For agents whose listings genuinely change often",
+          "rows": [ { "label": "Per quarter", "price": "$50/qtr" } ],
+          "bullets": [ "10 updates per quarter (40/year) — double the standard Business support tier", "Up to 10 linked listings on your card at once — double the standard 5", "Need more in a given quarter? Extra updates are just $5 each, same as pay-as-you-go" ] },
+        { "title": "Pay-As-You-Go", "tagline": "For anyone past their 2 free updates, without a subscription",
+          "rows": [ { "label": "Per update", "price": "$5" } ],
+          "bullets": [ "No commitment — pay only when you actually need a change", "Listings beyond your first 5 require the Realtor Support tier" ] }
+      ]
+    }
+  }
+}

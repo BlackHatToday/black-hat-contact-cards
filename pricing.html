@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Hat Cards — Pricing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  :root{ --navy:#16283f; --navy-2:#1e3a5a; --blue-bright:#6db1ea; --blue-soft:#a9cdec; --off-white:#f6f3ea; --muted:#8b93a1; --line:#2e3a4d; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background: radial-gradient(circle at 50% 0%, var(--navy-2) 0%, var(--navy) 60%); color: var(--off-white); font-family:'IBM Plex Sans', sans-serif; padding: 40px 28px; min-height:100vh; }
+  .sheet{ max-width: 640px; margin: 0 auto; }
+  header{ text-align:center; margin-bottom: 22px; }
+  .kicker{ font-family:'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 10px; }
+  h1{ font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 27px; }
+  .sub{ color: var(--muted); font-size: 14px; margin: 8px auto 0; max-width: 480px; min-height: 40px; }
+  .switch{ display:flex; gap:6px; padding:5px; border:1px solid var(--line); border-radius:999px; background: rgba(109,177,234,0.05); max-width: 360px; margin: 0 auto 26px; }
+  .switch button{ flex:1; border:0; background:transparent; color: var(--blue-soft); font: 500 14px 'IBM Plex Sans', sans-serif; padding: 11px 10px; border-radius: 999px; cursor:pointer; }
+  .switch button[aria-pressed="true"]{ background: var(--blue-bright); color: #0e1c2e; font-weight:600; }
+  .section{ background: rgba(109,177,234,0.05); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+  .section h2{ font-family:'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .section .tagline{ color: var(--blue-soft); font-size: 12.5px; margin-bottom: 14px; }
+  .price-row{ display:flex; justify-content:space-between; align-items:baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .price-row .label{ font-size: 13.5px; }
+  .price-row .price{ font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: var(--blue-bright); white-space:nowrap; }
+  .section ul{ list-style:none; margin-top: 12px; }
+  .section li{ font-size: 13px; line-height: 1.6; padding-left: 20px; position:relative; margin-bottom: 7px; }
+  .section li::before{ content:'→'; position:absolute; left:0; color: var(--blue-bright); }
+  footer{ text-align:center; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cta-btn{ display:inline-block; background: var(--blue-bright); color:#0e1c2e; text-decoration:none; font: 600 14px 'IBM Plex Sans', sans-serif; padding: 13px 22px; border-radius: 12px; }
+  .footer-note{ color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .footer-contact{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--blue-soft); margin-top: 6px; }
+  .qr-wrap{ margin: 18px auto 0; text-align:center; }
+  .qr{ width: 96px; height: 96px; background:#fff; border-radius: 8px; padding: 6px; margin: 0 auto 6px; }
+  .qr canvas, .qr img{ width:100% !important; height:100% !important; display:block; }
+  .qr-cap{ color: var(--muted); font-size: 11.5px; }
+  .updated{ color: var(--muted); font-size: 11px; margin-top: 14px; }
+  .error{ text-align:center; color: var(--blue-soft); padding: 30px 10px; }
+  @media print{
+    body{ background:#f6f3ea; color:#2b2620; padding:20px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .kicker{ color:#9c6535; } .sub{ color:#6b6259; }
+    .switch, .cta-btn{ display:none; }
+    .section{ background:#fdfcf8; border-color:#ddd4c4; break-inside:avoid; }
+    .section .tagline{ color:#9c6535; } .price-row{ border-color:#ddd4c4; } .price-row .price{ color:#9c6535; }
+    .section li::before{ color:#b8763f; } footer{ border-color:#ddd4c4; }
+    .footer-note, .qr-cap, .updated{ color:#6b6259; } .footer-contact{ color:#9c6535; }
+    @page{ size: letter; margin: 0.5in; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="kicker">Black Hat Community</div>
+    <h1>Pricing</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <div class="switch" id="switch" role="group" aria-label="Choose pricing"></div>
+  <div id="content"></div>
+  <footer>
+    <a class="cta-btn" id="cta" href="/my-contact-info-form.html">Ready to get started? Request yours here</a>
+    <div class="footer-note">Questions about which option fits you? Just ask.</div>
+    <div class="footer-contact" id="contact"></div>
+    <div class="qr-wrap"><div class="qr" id="qr"></div><div class="qr-cap">Scan to open these prices</div></div>
+    <div class="updated" id="updated"></div>
+  </footer>
+</div>
+<script>
+(async function () {
+  const BASE = 'https://blackhatcards.community/pricing.html';
+  let data;
+  try {
+    const r = await fetch('/prices.json', { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    data = await r.json();
+  } catch (e) {
+    document.getElementById('content').innerHTML = '<div class="error">Prices are not loading right now. Please call or email us and we will be glad to help.</div>';
+    return;
+  }
+  const keys = Object.keys(data.views);
+  const asked = new URLSearchParams(location.search).get('for');
+  let current = keys.includes(asked) ? asked : keys[0];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function drawQr() {
+    const box = document.getElementById('qr'); box.innerHTML = '';
+    const url = BASE + (current === keys[0] ? '' : '?for=' + current);
+    if (window.QRCode) new QRCode(box, { text: url, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  }
+  function render() {
+    const v = data.views[current];
+    document.getElementById('sub').textContent = v.subtitle;
+    document.getElementById('content').innerHTML = v.sections.map(s => `
+      <div class="section"><h2>${esc(s.title)}</h2><div class="tagline">${esc(s.tagline)}</div>
+      ${s.rows.map(r => `<div class="price-row"><span class="label">${esc(r.label)}</span><span class="price">${esc(r.price)}</span></div>`).join('')}
+      <ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('');
+    document.getElementById('switch').innerHTML = keys.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === current}">${esc(data.views[k].label)}</button>`).join('');
+    document.querySelectorAll('#switch button').forEach(b => b.onclick = () => { current = b.dataset.k; history.replaceState(null, '', current === keys[0] ? location.pathname : '?for=' + current); render(); });
+    drawQr();
+  }
+  document.getElementById('cta').href = data.contact.requestUrl;
+  document.getElementById('contact').textContent = data.contact.phone + ' · ' + data.contact.email;
+  document.getElementById('updated').textContent = 'Prices as of ' + data.updated;
+  render();
+})();
+</script>
+</body>
+</html>
