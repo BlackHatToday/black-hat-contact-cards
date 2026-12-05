@@ -1025,9 +1025,9 @@
     { title: 'Call or Text choice', text: 'Tapping a mobile number lets the visitor choose to call or text.' },
     { title: 'Share Your Info', text: 'Visitors can send you their name and number in seconds — nothing to type back and forth.', },
     { title: 'Collect Info and Scan a Card', text: 'Collect Info shows a code others scan to send you their details. Scan a Card saves someone else\'s Black Hat Card.' },
-    { title: 'Share this card', text: 'Sends your card link by text, email or the phone\'s own share menu.', added: '2026-11-01' },
+    { title: 'Share this card', text: 'Sends your card link by text, email or the phone\'s own share menu.' },
     { title: 'Refer a Friend', text: 'Text, email or copy a link so a friend can request their own Black Hat Card.' },
-    { title: 'P.O. Box and fax', text: 'A mailing address or fax number can be shown on your card and saved to contacts.', added: '2026-11-27' },
+    { title: 'P.O. Box and fax', text: 'A mailing address or fax number can be shown on your card and saved to contacts.' },
     { title: 'Save as PDF', text: 'Keep or print a copy of your card.' },
     { title: 'Change your info anytime', text: 'Use "Contact / Support / Updates" at the bottom of your card — your page and tag stay the same.' }
   ];
