@@ -1016,6 +1016,10 @@
   // Realtor cards (isRealtor:true) play the realtor tour instead; listings and per-home QR codes are shown there.
   const REALTOR_VIDEO = '/assets/realtor-card-tour.mp4';
   const FEATURES = [
+    // realtorOnly lines show only on cards with isRealtor:true, listed first.
+    { title: 'Your listings on your card', text: 'Link your active listings. Each one has its own page with photos, price and details.', realtorOnly: true },
+    { title: 'A QR code for every listing', text: 'Each listing page has its own QR code and link, for signs, flyers and open houses.', realtorOnly: true },
+    { title: 'Showing or tour button (optional)', text: 'Add a scheduling or virtual-tour button to any listing.', realtorOnly: true },
     { title: 'Share with a tap', text: 'Tap your card to any phone and your page opens — no app needed. Your QR code works the same way for anyone nearby.' },
     { title: 'Save to Contacts', text: 'One tap adds you to someone\'s phone with every number, email and address already filled in.' },
     { title: 'Call or Text choice', text: 'Tapping a mobile number lets the visitor choose to call or text.' },
@@ -1025,7 +1029,6 @@
     { title: 'Refer a Friend', text: 'Text, email or copy a link so a friend can request their own Black Hat Card.' },
     { title: 'P.O. Box and fax', text: 'A mailing address or fax number can be shown on your card and saved to contacts.', added: '2026-11-27' },
     { title: 'Save as PDF', text: 'Keep or print a copy of your card.' },
-    { title: 'QR code for any link', text: 'Any website on your card can have its own QR code to scan or print.' },
     { title: 'Change your info anytime', text: 'Use "Contact / Support / Updates" at the bottom of your card — your page and tag stay the same.' }
   ];
 
@@ -1050,7 +1053,7 @@
       overlay.innerHTML = '<div class="features-modal" role="dialog" aria-modal="true" aria-label="What your card can do">' +
         '<div class="features-title">What your card can do</div>' +
         (showVideo ? '<video class="features-video" controls playsinline preload="none"></video>' : '') +
-        '<ul class="features-list">' + FEATURES.map(f => '<li><strong>' + esc(f.title) + (isNew(f) ? ' <em class="features-new">New</em>' : '') + '</strong><span>' + esc(f.text) + '</span></li>').join('') + '</ul>' +
+        '<ul class="features-list">' + FEATURES.filter(f => !f.realtorOnly || d.isRealtor).map(f => '<li><strong>' + esc(f.title) + (isNew(f) ? ' <em class="features-new">New</em>' : '') + '</strong><span>' + esc(f.text) + '</span></li>').join('') + '</ul>' +
         '<button type="button" class="qr-modal-close features-close">Close</button></div>';
       document.body.appendChild(overlay);
       const video = overlay.querySelector('.features-video');
