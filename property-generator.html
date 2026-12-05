@@ -267,7 +267,8 @@
       <label>Agent name</label>
       <input type="text" id="agentName" placeholder="Jane Doe">
       <label>Agent photo filename (optional)</label>
-      <input type="text" id="agentPhotoFile" placeholder="agent.jpg" value="agent.jpg">
+      <input type="text" id="agentPhotoFile" placeholder="../photo.jpg" value="../photo.jpg">
+      <div class="hint">Leave as <code>../photo.jpg</code> to use the agent's card photo, one folder up from this listing. Only change it if this listing has its own photo file.</div>
       <div class="row2" style="margin-top:12px;">
         <div><label>Agent phone</label><input type="tel" id="agentPhone" placeholder="(555) 123-4567" inputmode="tel"></div>
         <div><label>Agent email</label><input type="email" id="agentEmail" placeholder="jane@realty.com"></div>
@@ -534,7 +535,7 @@
       heroPhoto: document.getElementById('heroPhoto').value || 'hero.jpg',
       photos,
       agentName: document.getElementById('agentName').value,
-      agentPhotoFile: document.getElementById('agentPhotoFile').value || 'agent.jpg',
+      agentPhotoFile: document.getElementById('agentPhotoFile').value || '../photo.jpg',
       agentPhone: document.getElementById('agentPhone').value,
       agentEmail: document.getElementById('agentEmail').value,
       bookingUrl: document.getElementById('bookingUrl').value,
@@ -684,7 +685,7 @@
     setVal('description', d.description);
     setVal('heroPhoto', d.heroPhoto || 'hero.jpg');
     setVal('agentName', d.agentName);
-    setVal('agentPhotoFile', d.agentPhotoFile || 'agent.jpg');
+    setVal('agentPhotoFile', d.agentPhotoFile || '../photo.jpg');
     setVal('agentPhone', d.agentPhone);
     setVal('agentEmail', d.agentEmail);
     setVal('bookingUrl', d.bookingUrl);
@@ -772,7 +773,7 @@
      'agentPhone', 'agentEmail', 'bookingUrl', 'listingUrl', 'otherPropertyUrl',
      'folderName', 'tagUrl', 'brand'].forEach(id => setVal(id, ''));
     setVal('heroPhoto', 'hero.jpg');
-    setVal('agentPhotoFile', 'agent.jpg');
+    setVal('agentPhotoFile', '../photo.jpg');
     setVal('bookingLabel', 'Schedule a Showing');
     setVal('otherPropertyLabel', 'View Another Listing');
     document.getElementById('showQR').checked = true;
