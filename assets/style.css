@@ -438,6 +438,11 @@ footer{
    PROPERTY LISTING CARD — used by property-template, not the
    person card. Shares the same design tokens above.
    ============================================================ */
+.prop-back{
+  display:inline-block; margin: 18px 28px 0; font-family:'IBM Plex Mono', monospace;
+  font-size: 12px; letter-spacing:.04em; color: var(--muted); text-decoration:none;
+}
+.prop-back:hover{ color: var(--ink, inherit); text-decoration: underline; }
 .prop-hero{
   width: calc(100% - 56px); margin: 24px 28px 0;
   aspect-ratio: 4 / 3; border-radius: 16px; overflow:hidden;

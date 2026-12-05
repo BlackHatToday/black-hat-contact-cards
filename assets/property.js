@@ -24,6 +24,19 @@
     return res.json();
   }
 
+  // Link up to the agent's card (one folder up). Hide per listing with
+  // "showBackLink": false; point elsewhere with "backUrl".
+  function renderBackLink(d) {
+    if (d.showBackLink === false) return;
+    const heroEl = document.getElementById('propHero');
+    if (!heroEl) return;
+    const a = document.createElement('a');
+    a.className = 'prop-back';
+    a.href = d.backUrl || '../';
+    a.textContent = '\u2190 ' + (d.agentName || 'Back');
+    heroEl.parentNode.insertBefore(a, heroEl);
+  }
+
   function renderHero(d) {
     const heroEl = document.getElementById('propHero');
     if (d.heroPhoto) {
@@ -477,6 +490,7 @@
     wireDownloadPdf();
     wireReferButton();
     wirePrintQrOnly();
+    renderBackLink(data);
     renderHero(data);
     renderIdentity(data);
     renderStats(data);
