@@ -12,7 +12,7 @@
     "photo3.jpg"
   ],
   "agentName": "Angela Hanks",
-  "agentPhotoFile": "agent.jpg",
+  "agentPhotoFile": "../photo.jpg",
   "agentPhone": "(252) 433-7769",
   "agentEmail": "ahanks@therealestate-co.com",
   "bookingUrl": "https://www.zillow.com/view-imx/f13c2af6-5858-45b4-bfb3-f6c734c7f953?setAttribution=mls&wl=true&initialViewType=pano",

@@ -11,7 +11,7 @@
     "02.jpg"
   ],
   "agentName": "Angela Hanks",
-  "agentPhotoFile": "agent.jpg",
+  "agentPhotoFile": "../photo.jpg",
   "agentPhone": "(252) 433-7769",
   "agentEmail": "ahanks@therealestate-co.com",
   "bookingUrl": "",
