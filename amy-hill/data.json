@@ -1,0 +1,42 @@
+{
+  "prefix": "",
+  "firstName": "Amy",
+  "lastName": "Hill",
+  "title": "Phlebotomist",
+  "org": "Duke Primary Care Oxford",
+  "tagline": "",
+  "about": "",
+  "experience": [],
+  "skills": [],
+  "social": {
+    "instagram": "",
+    "tiktok": "",
+    "facebook": "",
+    "linkedin": "",
+    "twitter": "",
+    "youtube": ""
+  },
+  "payments": {
+    "cashapp": "",
+    "venmo": "",
+    "paypal": "",
+    "zelle": ""
+  },
+  "paymentSectionLabel": "Payment",
+  "notes": "",
+  "phones": [],
+  "emails": [],
+  "websites": [],
+  "gallery": [],
+  "listings": [],
+  "isRealtor": false,
+  "trialExpires": "",
+  "calendlyUrl": "",
+  "bookingLabel": "Book a Time",
+  "address": "",
+  "mailingAddress": "",
+  "photoFile": "photo.jpg",
+  "accessToken": "ewb9mf38",
+  "brand": "solo-amy-hill",
+  "showQR": true
+}
