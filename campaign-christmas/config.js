@@ -11,6 +11,8 @@ window.BHC = {
     sitePersonal:  "https://square.link/u/1YwpY72P",   // Micro-site only - Personal  ($15)
     siteBusiness:  "https://square.link/u/xCQzxUan",   // Micro-site only - Business  ($25)  <- price test A
     siteBusinessB: "",   // Micro-site only - Business  ($35)  <- price test B (optional; see CAMPAIGN-PLAN)
+    lastMinutePersonal: "",   // Last-minute gift micro-site - Personal ($12.50, half of $25)  <- create a Square link, paste here
+    lastMinuteBusiness: "https://square.link/u/xCQzxUan", // Last-minute gift micro-site - Business ($25, half of $50; same link as siteBusiness)
     giftNote:      ""    // optional: gift add-on
   },
   spotsLeft: { cards: "", sites: "" } // optional text e.g. "17 of 25 left" -- update by hand
