@@ -1,0 +1,34 @@
+{
+  "prefix": "",
+  "firstName": "Jason",
+  "lastName": "Kennedy",
+  "title": "",
+  "org": "",
+  "tagline": "",
+  "about": "",
+  "experience": [],
+  "skills": [],
+  "social": {
+    "instagram": "",
+    "tiktok": "",
+    "facebook": "",
+    "linkedin": "",
+    "twitter": "",
+    "youtube": ""
+  },
+  "payments": {
+    "cashapp": "",
+    "venmo": "",
+    "paypal": "",
+    "zelle": ""
+  },
+  "notes": "",
+  "phones": [],
+  "emails": [],
+  "websites": [],
+  "calendlyUrl": "",
+  "photoFile": "photo.jpg",
+  "showQR": true,
+  "accessToken": "hs6t3t3s",
+  "brand": "solo-jason-kennedy"
+}
