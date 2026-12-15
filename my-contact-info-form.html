@@ -187,6 +187,10 @@
   .confirm-panel p{ font-size: 14px; line-height: 1.7; color: var(--parchment); max-width: 420px; margin: 0 auto 12px; }
   .confirm-panel .muted{ color: var(--muted); font-size: 12.5px; }
 
+  .mail-fallback{ margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .mail-fallback p{ font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0 auto 12px; max-width: 420px; }
+  .mail-fallback strong{ color: var(--parchment); font-weight: 500; }
+  .mail-fallback .btn-secondary{ margin: 0 auto; display: inline-block; }
   .hint{ font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height:1.5; }
   .terms-agree{
     display:flex; align-items:flex-start; gap:8px; margin-top:16px; cursor:pointer;
@@ -458,6 +462,11 @@
     <h2>You're All Set!</h2>
     <p>Your info is ready to send in the email app that just opened — go ahead and hit send there if it hasn't already gone out.</p>
     <p>Once it comes through, I'll reply within a day or two with your mailing address request and next steps. Your card typically ships within 7-10 days after that.</p>
+    <div class="mail-fallback">
+      <p>Didn't an email window open? Some computers aren't set up for that. Tap the button to copy your info, then paste it into an email to <strong id="fallbackAddress"></strong>.</p>
+      <button type="button" class="btn-secondary" id="copyInfoBtn">Copy my info</button>
+      <p class="status" id="copyStatus"></p>
+    </div>
   </div>
 
   </div>
@@ -1051,6 +1060,30 @@
     return (phoneChanged || emailChanged) ? originalEmails : [];
   }
 
+  // What was just put in the email, kept so it can be copied if the computer has no email app to open.
+  let lastEmail = null;
+  document.getElementById('fallbackAddress').textContent = RECIPIENT_EMAIL;
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(new Error('copy refused')); }
+      catch (e) { reject(e); }
+      finally { ta.remove(); }
+    });
+  }
+
+  document.getElementById('copyInfoBtn').addEventListener('click', () => {
+    const status = document.getElementById('copyStatus');
+    if (!lastEmail) return;
+    copyToClipboard(`Subject: ${lastEmail.subject}\n\n${lastEmail.body}`)
+      .then(() => { status.textContent = 'Copied. Now paste it into an email to ' + RECIPIENT_EMAIL + '.'; })
+      .catch(() => { status.textContent = 'Could not copy automatically. Please email your details to ' + RECIPIENT_EMAIL + '.'; });
+  });
+
   document.getElementById('emailBtn').addEventListener('click', () => {
     const data = collectData();
     if (!validateBeforeSend(data)) return;
@@ -1062,6 +1095,7 @@
       bodyText += `\n\n---\nNote: ${ccEmails.join(', ')} is CC'd on this message because a phone number or email change is being requested. If you're the cardholder and didn't request this, please reply right away to flag it.`;
     }
     const body = encodeURIComponent(bodyText);
+    lastEmail = { subject: buildSubjectLine(name), body: bodyText };
     const ccParam = ccEmails.length ? `&cc=${encodeURIComponent(ccEmails.join(','))}` : '';
     window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}${ccParam}&body=${body}`;
     showConfirmPanel();
