@@ -7,4 +7,5 @@
 <p class="sub">Tell us what goes on your card or page and we'll get started right away.</p>
 <div class="card"><a class="btn" data-intake>Fill in my details →</a></div>
 <p class="note">Your receipt is on its way by email. Need help? Reply to that email.<br>— Boris &amp; Bernadette, Black Hat Cards</p>
-</div><script src="config.js"></script></body></html>
+</div><script src="config.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-intake]').forEach(function(a){a.href+=(a.href.indexOf('?')>-1?'&':'?')+'paid=1'})});</script></body></html>
