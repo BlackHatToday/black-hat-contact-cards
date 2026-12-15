@@ -74,6 +74,10 @@
   ],
   "gallery": [
     {
+      "photo": "photo8.jpg",
+      "caption": ""
+    },
+    {
       "photo": "photo7.jpg",
       "caption": "Certificate of Achievement"
     },
@@ -100,10 +104,6 @@
     {
       "photo": "photo6.jpg",
       "caption": "Why Customers Love Mo Tea!"
-    },
-    {
-      "photo": "photo8.jpg",
-      "caption": ""
     }
   ],
   "listings": [],
