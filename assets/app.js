@@ -1034,7 +1034,7 @@
 
   function addFeaturesButton(d) {
     try {
-      if (d.showFeatures === false) return;
+      if (d.showFeatures === false || d.isPet) return;
       const anchor = document.getElementById('statusEl');
       if (!anchor || document.getElementById('featuresBtn')) return;
       const isNew = f => {
@@ -1131,13 +1131,23 @@
   }
 
   // Pet cards ("isPet": true in data.json): no Save to Contacts (a pet is not a
-  // contact), and a small "want one for yourself?" line at the very bottom.
+  // contact), no business tool buttons or features list, and a small "want one for yourself?" line at the very bottom.
   // Fully self-guarded: can never break the page.
   function applyPetCard(d) {
     try {
       if (!d.isPet) return;
       const save = document.getElementById('saveBtn');
       if (save) save.style.display = 'none';
+      // A pet card has no use for the business tools or the features list.
+      const tools = document.getElementById('referBtn');
+      const col = tools && tools.closest('.btn-column');
+      if (col) col.style.display = 'none';
+      const back = document.getElementById('shareBackBtn');
+      if (back) back.style.display = 'none';
+      // Rules in CSS so nothing that runs later can bring these buttons back.
+      const st = document.createElement('style');
+      st.textContent = '#saveBtn,#shareBackBtn,#collectContactBtn,#scanVisitorCardBtn,#referBtn,#ownerToolsLabel,#featuresBtn{display:none!important}';
+      document.head.appendChild(st);
       if (document.getElementById('petPromo')) return;
       const line = document.querySelector('.brand-line');
       if (!line) return;
