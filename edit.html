@@ -41,6 +41,7 @@ button{font:inherit;border-radius:8px;border:0;padding:10px 14px;cursor:pointer}
   <label>Booking button label</label><input id="bookingLabel" maxlength="60">
   <label>Notes</label><textarea id="notes" maxlength="500"></textarea>
  </fieldset>
+ <p id="petWarn" hidden style="background:#fff4d6;border:1px solid #e0b25c;color:#3a2f10;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45"><b>Everything on this page is public.</b> Anyone who scans the tag or has the link can read it, including the vet and medicine notes. Please leave out your home address and anything you would not want a stranger to read.</p>
  <div id="out"></div>
  <button id="send" type="submit">Send for review</button>
 </form>
@@ -83,7 +84,7 @@ function show(msg,cls){$('out').innerHTML='';$('out').appendChild(el('div',{clas
 if(!/^[a-z0-9][a-z0-9_-]{0,60}(\/[a-z0-9][a-z0-9_-]{0,60}){0,2}$/.test(card)||!key){$('status').textContent='This edit link is incomplete. Please use the full link you were given.';return}
 try{localStorage.setItem('bhc_edit_'+card,JSON.stringify({k:key}))}catch(e){}
 fetch('/'+card+'/data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
- d=j;$('status').remove();$('f').hidden=false;fill()}).catch(function(){$('status').textContent='Could not load your card. Please check the link.'});
+ d=j;$('status').remove();$('f').hidden=false;if(d.isPet)$('petWarn').hidden=false;fill()}).catch(function(){$('status').textContent='Could not load your card. Please check the link.'});
 $('f').onsubmit=function(ev){ev.preventDefault();var b=$('send');b.disabled=true;b.textContent='Sending…';
  fetch('/api/edit-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({card:card,key:key,changes:collect()})})
  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){

@@ -1130,6 +1130,25 @@
     return lines.join('\r\n');
   }
 
+  // Pet cards ("isPet": true in data.json): no Save to Contacts (a pet is not a
+  // contact), and a small "want one for yourself?" line at the very bottom.
+  // Fully self-guarded: can never break the page.
+  function applyPetCard(d) {
+    try {
+      if (!d.isPet) return;
+      const save = document.getElementById('saveBtn');
+      if (save) save.style.display = 'none';
+      if (document.getElementById('petPromo')) return;
+      const line = document.querySelector('.brand-line');
+      if (!line) return;
+      const p = document.createElement('div');
+      p.id = 'petPromo';
+      p.style.cssText = 'text-align:center;margin-top:14px;font-size:10px;line-height:1.4;color:#6b7280;padding:0 28px;';
+      p.innerHTML = 'Want a page like this for yourself? <a href="/go/demo" style="color:inherit;text-decoration:underline;">See what a Black Card can do</a>';
+      line.insertAdjacentElement('afterend', p);
+    } catch (e) {}
+  }
+
   function wireSaveButton(d) {
     document.getElementById('saveBtn').addEventListener('click', () => {
       const blob = new Blob([buildVCard(d)], { type: 'text/vcard' });
@@ -1387,6 +1406,7 @@
     renderQR(data);
     renderLinkQrs(data);
     wireSaveButton(data);
+    applyPetCard(data);
     renderShareBack(data);
     wireScanVisitorCard(data);
     renderEditMyInfoLink(data);

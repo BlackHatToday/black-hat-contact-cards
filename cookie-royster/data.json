@@ -41,5 +41,6 @@
   "photoFile": "photo.jpg",
   "accessToken": "j2p7xwtf",
   "brand": "",
-  "showQR": true
+  "showQR": true,
+  "isPet": true
 }
