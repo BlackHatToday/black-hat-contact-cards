@@ -17,7 +17,8 @@ const { redis, dayKey } = require('./_lib/redis');
 const DESTINATIONS = {
   demo:    '/animated-demo.html',
   realtor: '/realtor-tour.html',
-  order:   '/my-contact-info-form.html'
+  order:   '/my-contact-info-form.html',
+  pet:     '/pet-tour.html'
 };
 
 module.exports = async function handler(req, res) {
