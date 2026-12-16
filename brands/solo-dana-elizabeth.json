@@ -1,5 +1,7 @@
 {
   "businessName": "Dana Elizabeth",
   "brandSlug": "solo-dana-elizabeth",
-  "background": "#000000"
+  "accent": "#E8643C",
+  "accentSoft": "#D98C9B",
+  "background": "#1f0d0b"
 }
