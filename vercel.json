@@ -1,7 +1,5 @@
 {
-  "redirects": [
-    { "source": "/go/demo",    "destination": "/animated-demo.html",       "permanent": false },
-    { "source": "/go/realtor", "destination": "/realtor-tour.html",        "permanent": false },
-    { "source": "/go/order",   "destination": "/my-contact-info-form.html", "permanent": false }
+  "rewrites": [
+    { "source": "/go/:name", "destination": "/api/go?name=:name" }
   ]
 }
