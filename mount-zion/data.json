@@ -33,6 +33,10 @@
   "emails": [],
   "websites": [
     {
+      "label": "Visitors",
+      "url": "https://www.mountzionuhc.com/visitors"
+    },
+    {
       "label": "Our Pastor",
       "url": "https://www.mountzionuhc.com/our-pastor"
     },
