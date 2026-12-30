@@ -1,0 +1,45 @@
+{
+  "prefix": "",
+  "firstName": "Good Eats & Sazón Grill",
+  "lastName": "",
+  "title": "",
+  "org": "Restaurant",
+  "tagline": "Breakfast | Lunch | Mexican Specials",
+  "about": "Serving breakfast, lunch and Mexican specials. Come and enjoy a taste of our sazón! Hours: Mon–Thu 6am–5pm · Fri–Sat 7am–7pm · Sun 9am–3pm. Breakfast sandwiches (croissant, bagel or toast) and traditional hot Mexican drinks. Tacos, subs, BLT sandwiches, loaded fries and aguas frescas.",
+  "experience": [],
+  "skills": [],
+  "social": {
+    "instagram": "",
+    "tiktok": "goodeats.sazongrill",
+    "facebook": "p/Good-Eats-Saz%C3%B2n-Grill-61596327106293/",
+    "linkedin": "",
+    "twitter": "",
+    "youtube": ""
+  },
+  "payments": {
+    "cashapp": "",
+    "venmo": "",
+    "paypal": "",
+    "zelle": ""
+  },
+  "notes": "",
+  "phones": [
+    {
+      "type": "Work",
+      "number": "(919) 339-4147"
+    }
+  ],
+  "emails": [
+    {
+      "type": "Work",
+      "address": "goodeats.sazongrill1@gmail.com"
+    }
+  ],
+  "websites": [],
+  "calendlyUrl": "",
+  "photoFile": "photo.jpg",
+  "showQR": true,
+  "address": "3901 Oxford Outer Loop, Oxford, NC 27565",
+  "accessToken": "3r9oaim0",
+  "brand": "biz-good-eats-sazon-grill"
+}
