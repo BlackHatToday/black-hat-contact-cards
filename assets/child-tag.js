@@ -44,7 +44,7 @@
         '<a class="btn text" href="sms:' + esc(tel) + '">Text the owner</a>' +
       '</div>' +
       (d.note ? '<div class="note"><b>Note from the owner</b>' + esc(d.note) + '</div>' : '') +
-      (d.example === true ? '<p class="example">Example tag. The phone number is a placeholder.</p>' : '') +
+      (d.example === true ? '<p class="example">Example tag. The phone number is a placeholder, and the owner can change this note at any time.</p>' : '') +
     '</div>' +
     '<footer>Black Hat Community Cards</footer>';
 
