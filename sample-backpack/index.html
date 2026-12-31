@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sample backpack tag</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+/* one narrow column: message, contact, tucked-away details */
+:root{--bg:#f2f4f3;--card:#fff;--fg:#14191a;--muted:#55605f;--accent:#0f5c52;--on:#fff;--line:#cfd8d5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1211;--card:#181e1d;--fg:#eef2f1;--muted:#a3afad;--accent:#6fd0bd;--on:#06201c;--line:#2e3836;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1211;--card:#181e1d;--fg:#eef2f1;--muted:#a3afad;--accent:#6fd0bd;--on:#06201c;--line:#2e3836;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Inter,system-ui,sans-serif}
+main{max-width:400px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;text-align:center}
+h1{font:700 34px/1.15 "Space Grotesk",system-ui,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}
+.btn{display:block;padding:18px;border-radius:12px;font-weight:600;font-size:20px;text-decoration:none;background:var(--accent);color:var(--on);border:2px solid var(--accent)}
+.btn.alt{background:transparent;color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left}
+summary{padding:16px;font-weight:600;cursor:pointer;text-align:center}
+dl{margin:0;padding:0 16px 16px}
+dt{color:var(--muted);font-size:13px;margin-top:12px}
+dd{margin:0}
+small{color:var(--muted)}
+</style>
+<main>
+  <small>Sample page. Names and numbers are placeholders.</small>
+  <h1>Found this backpack?</h1>
+  <p>Thank you for helping. Please contact the parent.</p>
+  <a class="btn" href="tel:+19195550123">Call parent</a>
+  <a class="btn alt" href="sms:+19195550123">Text parent</a>
+  <p><small>(919) 555-0123</small></p>
+  <details>
+    <summary>Emergency info</summary>
+    <dl>
+      <dt>Parent</dt><dd>Parent name</dd>
+      <dt>Backup contact</dt><dd>Contact name, (919) 555-0145</dd>
+      <dt>Medical notes</dt><dd>Only what the parent chooses to share</dd>
+    </dl>
+  </details>
+  <small>Black Hat Cards</small>
+</main>
+</html>
