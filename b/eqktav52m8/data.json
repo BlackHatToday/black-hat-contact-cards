@@ -3,5 +3,6 @@
   "phone": "(919) 555-0123",
   "note": "Call or message me to pick a place to meet to return it. Thank you!",
   "lost": false,
-  "lostUntil": ""
+  "lostUntil": "",
+  "lostKeyHash": "d4af9c571207f8b87c53d6340f3bad0f8de9e0c90d3b8484c04b99480fb2ba04"
 }

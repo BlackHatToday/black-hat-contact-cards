@@ -28,25 +28,41 @@
   if (d.example === true && params.get('preview') === 'normal') lost = false;
 
   const tel = digits(d.phone);
-  const lostPart = lost;
-  document.title = lostPart ? 'Lost backpack' : 'Found a backpack?';
-  root.className = lostPart ? 'lost' : '';
-  root.innerHTML =
-    '<div class="sheet">' +
-      '<div class="banner" role="status">Lost backpack \u2014 please help</div>' +
-      '<div class="mark" aria-hidden="true">🎒</div>' +
-      '<h1>' + (lostPart ? 'This backpack is lost.' : 'Found this backpack?') + '</h1>' +
-      '<p class="lead">' + (lostPart
-          ? 'Thank you for helping. A quick call or text will get it back home.'
-          : 'Thank you! A quick call or text will get it back home.') + '</p>' +
-      '<div class="btns">' +
-        '<a class="btn call" href="tel:' + esc(tel) + '">Call the owner</a>' +
-        '<a class="btn text" href="sms:' + esc(tel) + '">Text the owner</a>' +
+  function draw(isLost) {
+    document.title = isLost ? 'Lost backpack' : 'Found a backpack?';
+    root.className = isLost ? 'lost' : '';
+    root.innerHTML =
+      '<div class="sheet">' +
+        '<div class="banner" role="status">Lost backpack \u2014 please help</div>' +
+        '<div class="mark" aria-hidden="true">🎒</div>' +
+        '<h1>' + (isLost ? 'This backpack is lost.' : 'Found this backpack?') + '</h1>' +
+        '<p class="lead">' + (isLost
+            ? 'Thank you for helping. A quick call or text will get it back home.'
+            : 'Thank you! A quick call or text will get it back home.') + '</p>' +
+        '<div class="btns">' +
+          '<a class="btn call" href="tel:' + esc(tel) + '">Call the owner</a>' +
+          '<a class="btn text" href="sms:' + esc(tel) + '">Text the owner</a>' +
+        '</div>' +
+        (d.note ? '<div class="note"><b>Note from the owner</b>' + esc(d.note) + '</div>' : '') +
+        (d.example === true ? '<p class="example">Example tag. The phone number is a placeholder, and the owner can change this note at any time.</p>' : '') +
       '</div>' +
-      (d.note ? '<div class="note"><b>Note from the owner</b>' + esc(d.note) + '</div>' : '') +
-      (d.example === true ? '<p class="example">Example tag. The phone number is a placeholder, and the owner can change this note at any time.</p>' : '') +
-    '</div>' +
-    '<footer>Black Hat Community Cards</footer>';
+      '<footer>Black Hat Community Cards</footer>';
+  }
+  draw(lost);
+
+  // The parent's private link switches Lost mode on the server. Ask once per scan;
+  // if the server can't be reached, the page keeps what data.json says.
+  try {
+    const code = location.pathname.replace(/^\/+|\/+$/g, '').split('/').pop().toLowerCase();
+    if (!params.has('preview') && /^[a-z0-9]{10}$/.test(code)) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3000);
+      fetch('/api/b-lost?code=' + code, { cache: 'no-store', signal: ctrl.signal })
+        .then(r => r.ok ? r.json() : null)
+        .then(j => { clearTimeout(timer); if (j && j.lost === true && !lost) { lost = true; draw(true); } })
+        .catch(() => {});
+    }
+  } catch (e) {}
 
   // Anonymous scan counter (a daily total, nothing about the visitor), same as the cards.
   try {
