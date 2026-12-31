@@ -5,7 +5,7 @@
   "title": "",
   "org": "Restaurant",
   "tagline": "Breakfast | Lunch | Mexican Specials",
-  "about": "Serving breakfast, lunch and Mexican specials. Come and enjoy a taste of our sazón! Hours: Mon–Thu 6am–5pm · Fri–Sat 7am–7pm · Sun 9am–3pm. Breakfast sandwiches (croissant, bagel or toast) and traditional hot Mexican drinks. Tacos, subs, BLT sandwiches, loaded fries and aguas frescas.",
+  "about": "Serving breakfast, lunch and Mexican specials. Come and enjoy a taste of our sazón! Inside the Shell station. Hours (Mon–Sat): Breakfast 6:00am–10:00am · Lunch 11:00am–5:00pm. Breakfast: breakfast sandwiches (croissant, bagel or toast) and traditional hot Mexican drinks. Lunch: tacos, subs, BLT sandwiches, loaded fries and aguas frescas. Weekly specials: Taco Tuesdays, all day, steak tacos only · Fridays, all day, quesabirria tacos & birria ramen.",
   "experience": [],
   "skills": [],
   "social": {
@@ -39,7 +39,7 @@
   "calendlyUrl": "",
   "photoFile": "photo.jpg",
   "showQR": true,
-  "address": "3901 Oxford Outer Loop, Oxford, NC 27565",
+  "address": "3901 Outer Loop Rd, Oxford, NC 27565",
   "accessToken": "3r9oaim0",
   "brand": "biz-good-eats-sazon-grill"
 }
