@@ -1,11 +1,13 @@
 /* The parent's private "Lost mode" page for a child backpack tag.
-   Address:  /b/<code>/lost/#k=<private key>
+   Address:  /b/lost/#c=<code>&k=<private key>   (or /b/<code>/lost/#k=<private key>)
    It can only switch Lost mode on or off. */
 (function () {
   const root = document.getElementById('lostpage');
+  // Two address styles work: /b/<code>/lost/#k=<key>   and   /b/lost/#c=<code>&k=<key>
+  const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
   const m = location.pathname.match(/\/b\/([a-z0-9]{10})\/lost\/?$/i);
-  const code = m ? m[1].toLowerCase() : '';
-  const key = (new URLSearchParams(location.hash.replace(/^#/, '')).get('k') || '').trim();
+  const code = (m ? m[1] : (hp.get('c') || '')).trim().toLowerCase();
+  const key = (hp.get('k') || '').trim();
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function show(html){ root.innerHTML = '<div class="sheet">' + html + '</div><footer>Black Hat Community Cards</footer>'; }
@@ -42,7 +44,7 @@
     catch (e) { btns.forEach(b => b.disabled = false); alert(e.message); }
   }
 
-  if (!code || key.length < 16) { invalid('This link is missing part of its address. Please use the full link from your welcome sheet.'); return; }
+  if (!/^[a-z0-9]{10}$/.test(code) || key.length < 16) { invalid('This link is missing part of its address. Please use the full link from your welcome sheet.'); return; }
   show('<p class="lead">Checking\u2026</p>');
   call('status').then(s => render(s)).catch(e => invalid(e.status === 429 ? e.message : null));
 })();
