@@ -8,7 +8,9 @@
 
   let d = null;
   try {
-    const r = await fetch('data.json', { cache: 'no-store' });
+    // Works with or without a trailing slash on the address.
+    const mm = location.pathname.match(/\/b\/([a-z0-9]{10})\/?$/i);
+    const r = await fetch(mm ? '/b/' + mm[1].toLowerCase() + '/data.json' : 'data.json', { cache: 'no-store' });
     if (r.ok) d = await r.json();
   } catch (e) {}
 
