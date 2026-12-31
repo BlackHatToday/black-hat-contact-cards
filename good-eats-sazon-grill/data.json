@@ -41,5 +41,27 @@
   "showQR": true,
   "address": "3901 Outer Loop Rd, Oxford, NC 27565",
   "accessToken": "3r9oaim0",
-  "brand": "biz-good-eats-sazon-grill"
+  "brand": "biz-good-eats-sazon-grill",
+  "gallery": [
+    {
+      "photo": "photo1.jpg",
+      "caption": "Good Eats & Sazón Grill"
+    },
+    {
+      "photo": "photo2.jpg",
+      "caption": "Breakfast, Mon–Sat 6:00am–10:00am"
+    },
+    {
+      "photo": "photo3.jpg",
+      "caption": "Lunch, Mon–Sat 11:00am–5:00pm"
+    },
+    {
+      "photo": "photo4.jpg",
+      "caption": "Thank you!"
+    },
+    {
+      "photo": "photo5.jpg",
+      "caption": "3901 Outer Loop Rd, inside the Shell station"
+    }
+  ]
 }
