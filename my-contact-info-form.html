@@ -198,6 +198,11 @@
   }
   .terms-agree input{ margin-top:2px; width:auto; flex-shrink:0; }
   .terms-agree a{ color: var(--copper-soft); }
+  .updates-choice{ margin-top:16px; padding:12px 14px; border:1px solid var(--line, rgba(255,255,255,.14)); border-radius:10px; }
+  .updates-choice .uc-title{ font-size:13px; font-weight:600; margin-bottom:6px; }
+  .updates-choice label{ display:flex; align-items:flex-start; gap:8px; margin-top:8px; cursor:pointer; font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .updates-choice input{ margin-top:2px; width:auto; flex-shrink:0; }
+  .updates-choice .uc-note{ font-size:12px; color:var(--muted); margin-top:10px; line-height:1.5; }
   .hint-photo{
     font-size: 12px; color: var(--copper); margin-top: 8px; line-height:1.5;
     font-weight: 500;
@@ -448,6 +453,13 @@
     <input type="checkbox" id="agreeToTerms">
     <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span>
   </label>
+
+  <div class="updates-choice" id="updatesChoice">
+    <div class="uc-title">Want to hear from us now and then? (optional)</div>
+    <label><input type="checkbox" id="optEmail"><span>Email me occasional updates and offers from Black Hat Community Cards (a few a year). I can opt out any time.</span></label>
+    <label><input type="checkbox" id="optText"><span>Text me occasional updates and offers. Message and data rates may apply. Reply STOP to opt out.</span></label>
+    <div class="uc-note">We'll always email you about your card or page itself, such as when it's ready or if something needs your attention.</div>
+  </div>
 
   <div class="send-choice" id="sendChoice" style="margin-top:14px;">
     <button type="button" class="btn-primary" id="emailBtn">
@@ -840,6 +852,10 @@
 
     lines.push('\n---\nRemember to attach a photo to this email if you\'d like one on your card!');
     if (tokenStatus === 'none' && !isPaid) lines.push('\nPayment Options:\nCash App: $BlackHatToday\nZelle: 252.433.7173');
+    lines.push('');
+    lines.push('Updates by email: ' + (document.getElementById('optEmail').checked ? 'YES' : 'No'));
+    lines.push('Updates by text: ' + (document.getElementById('optText').checked ? 'YES' : 'No'));
+    lines.push('(Consent wording shown: occasional updates and offers, a few a year; opt out any time)');
     return lines.join('\n');
   }
 
