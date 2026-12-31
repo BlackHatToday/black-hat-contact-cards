@@ -35,7 +35,12 @@
       "address": "goodeats.sazongrill1@gmail.com"
     }
   ],
-  "websites": [],
+  "websites": [
+    {
+      "label": "Sample backpack tag",
+      "url": "https://blackhatcards.community/sample-backpack/"
+    }
+  ],
   "calendlyUrl": "",
   "photoFile": "photo.jpg",
   "showQR": true,
