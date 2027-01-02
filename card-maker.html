@@ -148,7 +148,7 @@
 
     <details><summary>Card options</summary>
       <label for="prefix">Prefix, like Dr.</label><input id="prefix" maxlength="20">
-      <div id="brandBox" hidden><label for="brand">Brand colors</label><select id="brand"><option value="">Black Hat colors</option></select></div>
+      <label for="brand">Colors</label><select id="brand"><option value="black-hat-pure-black">Pure black (usual look)</option><option value="">Dark gray</option></select>
       <label class="check"><input type="checkbox" id="isTrial"> 7-day trial card</label>
       <div id="trialBox" hidden><label for="trialExpires">Last day of the trial</label><input type="date" id="trialExpires"></div>
       <label class="check"><input type="checkbox" id="isRealtor"> Realtor's card</label>
@@ -225,9 +225,8 @@
     const j = await api('GET');
     practice = !!j.practice;
     $('practiceMsg').hidden = !practice;
-    $('brand').length = 1;
-    j.brands.forEach(b => $('brand').add(new Option(b, b)));
-    $('brandBox').hidden = !j.brands.length;
+    $('brand').length = 2;
+    j.brands.filter(b => b !== 'black-hat-pure-black').forEach(b => $('brand').add(new Option(b, b)));
     restore();
     show('maker');
   }
@@ -371,6 +370,7 @@
   function save() { try { sessionStorage.setItem(DRAFT, JSON.stringify({ c: collect(), folder: $('folder').value, folderTyped, token })); } catch (e) {} }
   function fill(c) {
     TEXT.forEach(k => { $(k).value = c[k] || ''; });
+    if (c.brand === undefined) $('brand').value = 'black-hat-pure-black';
     CHECKS.forEach(k => { $(k).checked = k === 'showQR' ? c[k] !== false : !!c[k]; });
     $('trialBox').hidden = !$('isTrial').checked;
     ['phones', 'emails', 'websites', 'experience'].forEach(k => {
