@@ -34,5 +34,23 @@
   "photoFile": "photo.jpg",
   "showQR": true,
   "accessToken": "le5d0ric",
-  "brand": "biz-final-flash-designs-26"
+  "brand": "biz-final-flash-designs-26",
+  "gallery": [
+    {
+      "photo": "photo1.jpg",
+      "caption": "3D printed chain"
+    },
+    {
+      "photo": "photo2.jpg",
+      "caption": "3D printed chain"
+    },
+    {
+      "photo": "photo3.jpg",
+      "caption": "3D printed figure"
+    },
+    {
+      "photo": "photo4.jpg",
+      "caption": "3D printed figure"
+    }
+  ]
 }
