@@ -83,19 +83,21 @@ module.exports = async function handler(req, res) {
 
     const raws = await redis(list.map(c => ['HGETALL', `tap:${c}`]));
     const inWindow = new Set(window);
+    let since = null; // first day anything was counted, on any card
     const rows = list.map((c, i) => {
       const hash = hashToObject(raws[i]);
       let tag = 0, link = 0, last = null;
       for (const field of Object.keys(hash)) {
         const [date, src] = field.split(':');
         if (date && (!last || date > last)) last = date;
+        if (date && (!since || date < since)) since = date;
         if (!inWindow.has(date)) continue;
         if (src === 'tag') tag += hash[field]; else link += hash[field];
       }
       return { card: c, tag, link, all: tag + link, lastOpened: last };
     });
     rows.sort((a, b) => b.all - a.all || a.card.localeCompare(b.card));
-    return res.status(200).json({ timezone: TZ, days: window.length, cards: rows });
+    return res.status(200).json({ timezone: TZ, days: window.length, since, cards: rows });
   } catch (err) {
     console.error('stats failed:', err.message);
     return res.status(500).json({ error: 'Could not read the counters.' });
