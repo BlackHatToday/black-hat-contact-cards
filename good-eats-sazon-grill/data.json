@@ -35,12 +35,7 @@
       "address": "goodeats.sazongrill1@gmail.com"
     }
   ],
-  "websites": [
-    {
-      "label": "Example Backpack NFC Tag",
-      "url": "https://blackhatcards.community/b/eqktav52m8/"
-    }
-  ],
+  "websites": [],
   "calendlyUrl": "",
   "photoFile": "photo.jpg",
   "showQR": true,
