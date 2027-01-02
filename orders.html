@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Orders — Black Hat Cards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0f12;color:#eee;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}h1{font-size:1.4rem}
+input{padding:10px;border-radius:8px;border:1px solid #3a3a46;background:#16161b;color:#eee;font:inherit}
+button{font:inherit;border-radius:8px;border:0;padding:10px 16px;margin:0 8px 8px 0;cursor:pointer;background:#26262f;color:#eee}
+.go{background:#d4af37;color:#111;font-weight:700}.rj{background:#6b2b33}
+.top,.req{background:#15151a;border:1px solid #33333f;border-radius:12px;padding:14px;margin:14px 0}.big{font-size:1.4rem;font-weight:700}
+.when{color:#aaa;font-size:.9rem}.late{color:#f08a8a;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:#0f0f12;border-radius:8px;padding:12px}
+.ph{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.ph a{color:#d4af37;font-size:.85rem;width:130px;word-break:break-word}.ph img{display:block;width:130px;height:130px;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.msg{padding:10px;border-radius:8px;margin:10px 0;background:#3a2226}
+</style></head><body><main>
+<h1>Orders</h1>
+<div id="login"><p><input id="pw" type="password" placeholder="Review password" autocomplete="current-password"> <button class="go" id="in">Open</button></p><div id="err"></div></div>
+<div id="app" hidden>
+ <div class="top"><div class="big" id="count"></div><div id="mail"></div><p><button id="refresh">Refresh</button></p>
+  <div class="when">Orders stay here for 30 days. Photos stay 7 days once the email has gone out.</div></div>
+ <div id="list"></div>
+</div>
+<script>
+(function(){
+var pw='',$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function api(q,body){return fetch('/api/orders'+q,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','x-review-password':pw},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+function photos(o,box,btn){btn.disabled=true;
+ o.photos.reduce(function(chain,p){return chain.then(function(){return api('?id='+o.id+'&n='+p.n).then(function(j){
+   var a=el('a'),i=el('img');i.src=a.href='data:image/jpeg;base64,'+j.photo;i.alt='';a.download=o.name.replace(/[^A-Za-z0-9]+/g,'-')+'-'+p.file;a.appendChild(i);a.appendChild(document.createTextNode('Save '+p.file));box.appendChild(a)})
+   .catch(function(e){box.appendChild(el('div','msg',p.file+': '+e.message))})})},Promise.resolve()).then(function(){btn.remove()})}
+function load(){$('err').textContent='';api('').then(function(j){
+ $('login').hidden=true;$('app').hidden=false;
+ $('count').textContent=j.orders.length?j.orders.length+' order'+(j.orders.length===1?'':'s'):'No orders waiting';
+ $('mail').className=j.emailOn?'when':'late';$('mail').textContent=j.emailOn?'New orders are also emailed to you.':'Email alerts are not set up, so orders only show here.';
+ var L=$('list');L.innerHTML='';
+ j.orders.forEach(function(o){
+  var box=el('div','req');box.appendChild(el('b','',o.subject));
+  box.appendChild(el('div','when',new Date(o.ts).toLocaleString()));
+  box.appendChild(o.emailed?el('div','when','Emailed to you'):el('div','late','Not emailed. This is the only copy.'));
+  box.appendChild(el('pre','',o.text));
+  var ph=el('div','ph');box.appendChild(ph);
+  if(o.photos.length){var s=el('button','go','Show '+o.photos.length+' photo'+(o.photos.length===1?'':'s'));s.onclick=function(){photos(o,ph,s)};box.appendChild(s)}
+  var c=el('button','','Copy text');c.onclick=function(){navigator.clipboard.writeText(o.text).then(function(){c.textContent='Copied'})};box.appendChild(c);
+  var d=el('button','rj','Delete'),sure=false;d.onclick=function(){
+   if(!sure){sure=true;d.textContent='Tap again to delete';setTimeout(function(){sure=false;d.textContent='Delete'},4000);return}
+   d.disabled=true;api('',{action:'delete',id:o.id}).then(load).catch(function(e){d.disabled=false;box.appendChild(el('div','msg',e.message))})};
+  box.appendChild(d);L.appendChild(box)});
+ }).catch(function(e){$('login').hidden=false;$('app').hidden=true;$('err').appendChild(el('div','msg',e.message))})}
+$('in').onclick=function(){pw=$('pw').value;load()};$('pw').onkeydown=function(e){if(e.key==='Enter')$('in').click()};
+$('refresh').onclick=load;
+})();
+</script></main></body></html>

@@ -207,6 +207,23 @@
     font-size: 12px; color: var(--copper); margin-top: 8px; line-height:1.5;
     font-weight: 500;
   }
+  .photo-pick{ display:block; margin-top: 0; }
+  .photo-pick input[type=file]{ position:absolute; width:1px; height:1px; opacity:0; }
+  .photo-pick .add-btn{ display:block; text-align:center; }
+  .photo-pick input:focus-visible + .add-btn{ border-color: var(--copper); color: var(--copper-soft); }
+  .photo-row{
+    display:flex; align-items:center; gap:12px; background: var(--surface);
+    border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px;
+  }
+  .photo-row img{ width:60px; height:60px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .photo-row .photo-main{ flex:1; min-width:0; font-size:13px; }
+  .photo-row .remove-btn{ position:static; flex-shrink:0; padding:8px 0; }
+  .photo-msg{ font-size:12.5px; color: var(--copper-soft); margin: 8px 0 0; line-height:1.5; }
+  .photo-msg:empty{ display:none; }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .btn-primary:disabled{ opacity:.6; cursor:default; }
+  .confirm-panel a{ color: var(--copper-soft); }
+
   .status{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--copper-soft); margin-top: 10px; min-height: 18px; }
   .brand-line{ text-align:center; margin-top: 24px; font-family:'IBM Plex Mono', monospace; font-size: 9px; letter-spacing:0.04em; color: #3a3f4a; }
   .legal-links{ text-align:center; margin-top: 20px; font-size: 11.5px; }
@@ -305,7 +322,7 @@
 
   <div id="formSection" style="display:none;">
   <h1>My Contact Info</h1>
-  <p class="sub">Fill in whatever applies to you (skip anything you don't want on your card), then email it to me at the bottom.</p>
+  <p class="sub">Fill in whatever applies to you (skip anything you don't want on your card), then <span id="subAction">tap Send at the bottom</span>.</p>
 
   <form id="cardForm">
 
@@ -329,7 +346,18 @@
       </div>
       <label>Tagline (optional — a short line under your name)</label>
       <input type="text" id="tagline" placeholder="Brand strategy · Storytelling · Growth">
-      <div class="hint-photo">📎 Want a profile photo, or a few gallery photos with captions? Attach them after you hit send below — mention any captions in the Message field above.</div>
+      <div class="hint-photo" id="attachHint" style="display:none;">📎 Want a profile photo, or a few gallery photos with captions? Attach them after you hit send below — mention any captions in the Message field above.</div>
+    </fieldset>
+
+    <fieldset id="photosSection">
+      <legend>Photos (optional)</legend>
+      <label>Profile photo</label>
+      <div id="profilePhoto"></div>
+      <label class="photo-pick" id="profilePick"><input type="file" id="profileInput" accept="image/*"><span class="add-btn">+ Choose a profile photo</span></label>
+      <label style="margin-top:18px;">More photos for your card (up to 20)</label>
+      <div id="galleryPhotos"></div>
+      <label class="photo-pick" id="galleryPick"><input type="file" id="galleryInput" accept="image/*" multiple><span class="add-btn">+ Add photos</span></label>
+      <p class="photo-msg" id="photoMsg" role="status"></p>
     </fieldset>
 
     <fieldset>
@@ -446,7 +474,7 @@
     <div class="hint" id="paymentRevealHint" style="margin-bottom:8px;">Pick a card type above to see the amount.</div>
     <div class="pay-row"><span class="pay-label">Cash App</span><a class="pay-value" href="https://cash.app/$BlackHatToday" target="_blank" rel="noopener">$BlackHatToday</a></div>
     <div class="pay-row"><span class="pay-label">Zelle</span><span class="pay-value">252.433.7173</span></div>
-    <div class="hint" style="margin-top:8px;">Once you send it, mention that in your message below so I know it's already taken care of.</div>
+    <div class="hint" id="paymentMentionHint" style="margin-top:8px;">Once you send it, mention that in your message below so I know it's already taken care of.</div>
   </div>
 
   <label class="terms-agree" id="termsAgreeRow">
@@ -461,13 +489,25 @@
     <div class="uc-note">We'll always email you about your card or page itself, such as when it's ready or if something needs your attention.</div>
   </div>
 
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="website_hp" tabindex="-1" autocomplete="off"></label></div>
+
   <div class="send-choice" id="sendChoice" style="margin-top:14px;">
-    <button type="button" class="btn-primary" id="emailBtn">
+    <button type="button" class="btn-primary" id="sendBtn">Send My Order</button>
+    <button type="button" class="btn-primary" id="emailBtn" style="display:none;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
       Email It
     </button>
   </div>
-  <p class="status" id="statusEl"></p>
+  <p class="status" id="statusEl" role="status"></p>
+
+  <div class="confirm-panel" id="sentPanel">
+    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    <h2>Your order is in!</h2>
+    <p>We have your info<span id="sentPhotos"></span>. You don't need to email anything.</p>
+    <p id="sentMissing" style="display:none;"></p>
+    <p id="sentNudge" style="display:none;">So we see it right away, please <a id="sentNudgeLink" href="#">text us</a> at (919) 594-7639 to say you ordered.</p>
+    <p>I'll reply within a day or two with your mailing address request and next steps. Your card typically ships within 7-10 days after that.</p>
+  </div>
 
   <div class="confirm-panel" id="confirmPanel">
     <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
@@ -490,7 +530,7 @@
 <div class="overlay" id="previewOverlay">
   <div style="width:100%; max-width:380px; margin:0 auto;">
     <button type="button" class="preview-close" id="closePreview">✕</button>
-    <p class="preview-note">This is roughly how your card will look. Your photo isn't shown here since you'll attach it separately — it'll replace these initials on the real card.</p>
+    <p class="preview-note" id="previewNote">This is roughly how your card will look.</p>
     <div class="mini-card" id="miniCard"></div>
   </div>
 </div>
@@ -663,6 +703,16 @@
     document.getElementById('paymentReveal').style.display = 'none';
     document.querySelectorAll('.choice-label').forEach(el => el.style.display = 'none');
   }
+  // Someone updating a card they already have still sends from their own email app:
+  // the address it comes from is how we check that the request is really theirs.
+  if (prefillData) {
+    document.getElementById('sendBtn').style.display = 'none';
+    document.getElementById('emailBtn').style.display = '';
+    document.getElementById('photosSection').style.display = 'none';
+    document.getElementById('attachHint').style.display = '';
+    document.getElementById('subAction').textContent = 'email it to me at the bottom';
+    document.getElementById('previewNote').textContent = "This is roughly how your card will look. Your photo isn't shown here since you'll attach it separately — it'll replace these initials on the real card.";
+  }
   // Existing cardholders editing a card don't re-agree to terms; a new paid customer still does.
   if (prefillData) document.getElementById('termsAgreeRow').style.display = 'none';
 
@@ -774,7 +824,7 @@
   const RECIPIENT_EMAIL = "BlackHatToday@Gmail.com";
   const RECIPIENT_PHONE = "19195947639";
 
-  function formatAsText(d) {
+  function formatAsText(d, byEmailApp = true) {
     const lines = [];
 
     if (isPaid) {
@@ -850,8 +900,9 @@
     if (d.calendlyUrl) lines.push(`\nCalendly link: ${d.calendlyUrl}`);
     if (d.notes) lines.push(`\nNotes:\n${d.notes}`);
 
-    lines.push('\n---\nRemember to attach a photo to this email if you\'d like one on your card!');
-    if (tokenStatus === 'none' && !isPaid) lines.push('\nPayment Options:\nCash App: $BlackHatToday\nZelle: 252.433.7173');
+    lines.push('\n---');
+    if (byEmailApp) lines.push('Remember to attach a photo to this email if you\'d like one on your card!');
+    if (byEmailApp && tokenStatus === 'none' && !isPaid) lines.push('\nPayment Options:\nCash App: $BlackHatToday\nZelle: 252.433.7173');
     lines.push('');
     lines.push('Updates by email: ' + (document.getElementById('optEmail').checked ? 'YES' : 'No'));
     lines.push('Updates by text: ' + (document.getElementById('optText').checked ? 'YES' : 'No'));
@@ -903,7 +954,7 @@
       }).join('');
 
     const html = `
-      <div class="mc-avatar">${initials.toUpperCase() || '?'}</div>
+      ${profilePhoto ? `<img class="mc-avatar" src="${profilePhoto.src}" alt="" style="display:block; object-fit:cover;">` : `<div class="mc-avatar">${initials.toUpperCase() || '?'}</div>`}
       <div class="mc-name">${fullName || 'Your Name'}</div>
       ${d.tagline ? `<div class="mc-tagline">${d.tagline}</div>` : ''}
       ${roleLine ? `<div class="mc-role">${roleLine}</div>` : ''}
@@ -1057,6 +1108,188 @@
     }
     return true;
   }
+
+  // ---- photos: shrunk in the browser (which also drops any GPS location), sent with the order ----
+  const MAX_GALLERY = 20;
+  let profilePhoto = null;      // { src, base64, caption, sentAs }
+  let galleryPhotos = [];
+  let photosBusy = false;
+
+  async function shrinkPhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      let edge = 2400, quality = 0.85, src;
+      do {                      // nearly always right the first time; very detailed photos go round again
+        const scale = Math.min(1, edge / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        src = canvas.toDataURL('image/jpeg', quality);
+        edge -= 400; quality -= 0.08;
+      } while (src.length > 2000000 && edge >= 1200);
+      if (!src.startsWith('data:image/jpeg;base64,/9j/')) throw new Error('could not read');
+      return { src, base64: src.slice(src.indexOf(',') + 1), caption: '', sentAs: null };
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  function photoRow(photo, onRemove, withCaption) {
+    const row = document.createElement('div');
+    row.className = 'photo-row';
+    const img = document.createElement('img');
+    img.src = photo.src; img.alt = '';
+    const main = document.createElement('div');
+    main.className = 'photo-main';
+    if (withCaption) {
+      const cap = document.createElement('input');
+      cap.type = 'text'; cap.maxLength = 200; cap.placeholder = 'Caption (optional)';
+      cap.setAttribute('aria-label', 'Caption (optional)');
+      cap.value = photo.caption;
+      cap.addEventListener('input', () => { photo.caption = cap.value; });
+      main.appendChild(cap);
+    } else main.textContent = 'Profile photo added';
+    const rm = document.createElement('button');
+    rm.type = 'button'; rm.className = 'remove-btn'; rm.textContent = '✕ remove';
+    rm.addEventListener('click', onRemove);
+    row.append(img, main, rm);
+    return row;
+  }
+
+  function renderPhotos() {
+    const profile = document.getElementById('profilePhoto');
+    const gallery = document.getElementById('galleryPhotos');
+    profile.replaceChildren(...(profilePhoto ? [photoRow(profilePhoto, () => { profilePhoto = null; renderPhotos(); }, false)] : []));
+    document.getElementById('profilePick').style.display = profilePhoto ? 'none' : '';
+    gallery.replaceChildren(...galleryPhotos.map(p => photoRow(p, () => { galleryPhotos = galleryPhotos.filter(x => x !== p); renderPhotos(); }, true)));
+    document.getElementById('galleryPick').style.display = galleryPhotos.length >= MAX_GALLERY ? 'none' : '';
+  }
+
+  async function takePhotos(input, add, room) {
+    const all = [...input.files];
+    const files = all.slice(0, room);
+    input.value = '';
+    if (!files.length) return;
+    const msg = document.getElementById('photoMsg');
+    const unreadable = [];
+    photosBusy = true;
+    document.getElementById('profileInput').disabled = document.getElementById('galleryInput').disabled = true;
+    for (let i = 0; i < files.length; i++) {
+      msg.textContent = files.length > 1 ? `Getting photo ${i + 1} of ${files.length} ready…` : 'Getting your photo ready…';
+      try { add(await shrinkPhoto(files[i])); } catch (e) { unreadable.push(files[i].name); }
+      renderPhotos();
+    }
+    photosBusy = false;
+    document.getElementById('profileInput').disabled = document.getElementById('galleryInput').disabled = false;
+    const notes = [];
+    if (unreadable.length) notes.push(`We couldn't open ${unreadable.join(', ')}. Please try a JPG or PNG copy.`);
+    if (all.length > files.length) notes.push(`Only the first ${files.length} were added, because a card holds ${MAX_GALLERY} photos.`);
+    msg.textContent = notes.join(' ');
+  }
+  document.getElementById('profileInput').addEventListener('change', e => takePhotos(e.target, p => { profilePhoto = p; }, 1));
+  document.getElementById('galleryInput').addEventListener('change', e => takePhotos(e.target, p => galleryPhotos.push(p), MAX_GALLERY - galleryPhotos.length));
+
+  // ---- Send My Order ----
+  const newOrderId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  let orderId = newOrderId();
+  let lastTried = null;         // what the previous try tried to send
+
+  async function postOrder(payload, seconds) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), seconds * 1000);
+    try {
+      const res = await fetch('/api/order', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl.signal
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw Object.assign(new Error(out.error || 'failed'), { status: res.status });
+      return out;
+    } finally { clearTimeout(timer); }
+  }
+
+  function showSentPanel(data, photoCount, result) {
+    ['actionsArea', 'sendChoice', 'cardForm', 'tierChoice', 'timingChoice', 'termsAgreeRow', 'updatesChoice', 'paymentMentionHint']
+      .forEach(id => { document.getElementById(id).style.display = 'none'; });
+    document.querySelectorAll('.choice-label, #formSection > h1, #formSection > .sub').forEach(el => { el.style.display = 'none'; });
+    document.getElementById('statusEl').textContent = '';
+    const missing = result.missing.length, arrived = photoCount - missing;
+    document.getElementById('sentPhotos').textContent = arrived ? ` and ${arrived} photo${arrived === 1 ? '' : 's'}` : '';
+    if (missing) {
+      const el = document.getElementById('sentMissing');
+      el.textContent = `${missing} photo${missing === 1 ? '' : 's'} didn't come through. Please email ${missing === 1 ? 'it' : 'them'} to ${RECIPIENT_EMAIL}.`;
+      el.style.display = '';
+      el.previousElementSibling.lastChild.textContent = '.';
+    }
+    if (!result.emailed) {
+      const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+      document.getElementById('sentNudgeLink').href = `sms:+${RECIPIENT_PHONE}${sep}body=${encodeURIComponent(`Hi! I just sent my card order on your website. ${data.firstName} ${data.lastName}`)}`;
+      document.getElementById('sentNudge').style.display = '';
+    }
+    document.getElementById('sentPanel').style.display = 'block';
+    document.getElementById('sentPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', async () => {
+    const status = document.getElementById('statusEl');
+    const btn = document.getElementById('sendBtn');
+    const data = collectData();
+    if (!validateBeforeSend(data)) return;
+    const email = data.emails.map(e => e.address.trim()).find(a => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)) || '';
+    if (!email && !data.phones.some(p => p.number.replace(/\D/g, '').length >= 7)) {
+      status.textContent = 'Please add a phone number or email above so we can reach you about your order.';
+      document.getElementById('phoneList').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (photosBusy) { status.textContent = 'Your photos are still getting ready. Please try again in a moment.'; return; }
+
+    const photos = [...(profilePhoto ? [[0, profilePhoto]] : []), ...galleryPhotos.map((p, i) => [i + 1, p])];
+    const order = {
+      name: [data.firstName, data.lastName].join(' ').trim(), paid: isPaid, replyTo: email,
+      text: formatAsText(data, false), website: document.getElementById('website_hp').value,
+      photos: photos.map(([n, p]) => ({ n, caption: p.caption }))
+    };
+    // A plain retry reuses the same order number, so it can't arrive twice.
+    // If anything was changed since, it goes as a new order so the change isn't lost.
+    const fingerprint = JSON.stringify(order) + photos.map(([, p]) => p.base64.length).join();
+    if (lastTried !== null && lastTried !== fingerprint) {
+      orderId = newOrderId();
+      photos.forEach(([, p]) => { p.sentAs = null; });
+    }
+    lastTried = fingerprint;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      let giveUp = false;
+      for (let i = 0; i < photos.length && !giveUp; i++) {
+        const [n, p] = photos[i];
+        if (p.sentAs === n) continue;
+        status.textContent = `Sending photo ${i + 1} of ${photos.length}. Please keep this page open.`;
+        for (let attempt = 0; attempt < 2 && p.sentAs !== n; attempt++) {
+          try {
+            await postOrder({ action: 'photo', id: orderId, n, photo: p.base64 }, 60);
+            p.sentAs = n;
+          } catch (e) {
+            if ([409, 429, 507].includes(e.status)) { giveUp = true; break; }   // trying again won't help
+          }
+        }
+      }
+      status.textContent = 'Sending your order. Please keep this page open.';
+      const result = await postOrder(Object.assign({ action: 'send', id: orderId }, order), 120);
+      showSentPanel(data, photos.length, result);
+    } catch (e) {
+      status.textContent = "Your order didn't go through. Please tap Send again, or use Email It instead.";
+      document.getElementById('emailBtn').style.display = '';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Send My Order';
+  });
 
   // If this is an existing person's edit (not a brand-new request) and
   // their phone or email no longer matches what was originally on file,
