@@ -46,6 +46,19 @@
   tr:last-child td{ border-bottom:none; }
   td .card-link{ background:none; border:none; padding:0; color:var(--copper-soft); font-family:'IBM Plex Mono', monospace; font-size:13.5px; text-align:left; text-decoration:underline; text-underline-offset:3px; }
   .muted{ color:var(--muted); }
+  .card-cell{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
+  .card-cell .btn-ghost{ white-space:nowrap; }
+
+  #notePanel input[type=text], #notePanel textarea{
+    width:100%; padding:12px 14px; background:var(--ink); border:1px solid var(--line); border-radius:10px;
+    color:var(--parchment); font-family:'IBM Plex Sans', sans-serif; font-size:16px; line-height:1.5;
+  }
+  #notePanel textarea{ min-height:120px; resize:vertical; display:block; }
+  #notePanel .row{ margin-bottom:14px; }
+  #notePanel .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  #notePanel .actions .btn-ghost{ font-size:14px; padding:12px 18px; }
+  #notePanel button:disabled{ opacity:.45; cursor:default; }
+  .hint{ color:var(--muted); font-size:13px; line-height:1.55; margin:8px 0 0; }
 
   .detail-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
   .totals{ display:flex; gap:22px; flex-wrap:wrap; margin-bottom:16px; }
@@ -105,6 +118,40 @@
     <p class="msg muted hidden" id="emptyMsg">No opens recorded yet. Counts appear here once cards are opened on the live site.</p>
   </div>
 
+  <div class="panel hidden" id="notePanel">
+    <div class="detail-head">
+      <h2 id="noteTitle" tabindex="-1"></h2>
+      <button class="btn-ghost" id="noteClose" type="button">Close</button>
+    </div>
+    <div class="row">
+      <div>
+        <label for="noteRange">Period</label>
+        <select id="noteRange">
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">Last 12 months</option>
+        </select>
+      </div>
+      <div>
+        <label for="noteName">Greeting name</label>
+        <input type="text" id="noteName" autocomplete="off">
+      </div>
+      <div>
+        <label for="noteTo">Text to</label>
+        <select id="noteTo"></select>
+      </div>
+    </div>
+    <label for="noteText">Your note</label>
+    <textarea id="noteText"></textarea>
+    <p class="hint">Edit it any way you like. Changing the period or name writes the note again. Counts can include your own test opens.</p>
+    <div class="actions">
+      <button class="btn-primary" id="noteSms" type="button">Open in texting app</button>
+      <button class="btn-ghost" id="noteCopy" type="button">Copy note</button>
+    </div>
+    <p class="msg" id="noteMsg" role="status"></p>
+  </div>
+
   <div class="panel hidden" id="detailPanel">
     <div class="detail-head">
       <h2 id="detailTitle"></h2>
@@ -137,7 +184,7 @@
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const state = { days: 30, card: null, series: [], gran: 'day' };
+  const state = { days: 30, card: null, series: [], gran: 'day', since: null };
 
   // ---------- small helpers ----------
   const nf = new Intl.NumberFormat('en-US');
@@ -186,6 +233,8 @@
   function renderOverview(data) {
     $('overviewPanel').classList.remove('hidden');
     $('detailPanel').classList.add('hidden');
+    closeNote();
+    state.since = data.since || null;
     $('overviewTitle').textContent = 'All cards — last ' + data.days + ' days';
     const body = $('overviewTable').querySelector('tbody');
     body.textContent = '';
@@ -196,7 +245,14 @@
       const td = el('td');
       const btn = el('button', { class: 'card-link', type: 'button' }, c.card);
       btn.addEventListener('click', () => openCard(c.card));
-      td.appendChild(btn);
+      const cell = el('div', { class: 'card-cell' });
+      cell.appendChild(btn);
+      if (isCustomerCard(c.card)) {
+        const write = el('button', { class: 'btn-ghost', type: 'button', 'aria-label': 'Write update for ' + c.card }, 'Write update');
+        write.addEventListener('click', () => openNote(c.card));
+        cell.appendChild(write);
+      }
+      td.appendChild(cell);
       tr.appendChild(td);
       [c.tag, c.link, c.all].forEach(n => tr.appendChild(el('td', { class: 'num' }, nf.format(n))));
       tr.appendChild(el('td', { class: 'num muted' }, c.lastOpened ? fmtDate(c.lastOpened, { month: 'short', day: 'numeric', year: 'numeric' }) : '—'));
@@ -229,6 +285,102 @@
       d.appendChild(el('div', { class: 'l' }, l + ' · last ' + state.days + ' days'));
       box.appendChild(d);
     });
+  }
+
+  // ---------- write an update for a customer ----------
+  // Builds a short note from the counts. Nothing is sent from here: the note is
+  // copied, or opened in the phone's texting app, where you press send yourself.
+  const PERIODS = { 7: 'in the last 7 days', 30: 'in the last 30 days', 90: 'in the last 90 days', 365: 'in the last 12 months' };
+  const note = { card: null, totals: null, start: null, days: 30, req: 0 };
+
+  // Start-here addresses (go/...) and backpack tags (b/...) are not customer cards.
+  function isCustomerCard(card) { return !/^(go|b)\/|^example-/.test(card); }
+
+  // Best guess at who to greet; the name box lets you correct it.
+  function greetingName(d) {
+    const first = String(d.firstName || '').trim();
+    const last = String(d.lastName || '').trim();
+    if (first + ' ' + last === 'Place Holder') return '';
+    const owner = String(d.title || '').match(/^\s*([^\s,]+)[^,]*,\s*(co-)?owner\b/i); // "Jane Doe, Owner"
+    if (owner) return owner[1];
+    const business = !last ||
+      (d.phones || []).some(p => /landline/i.test((p && p.type) || '')) ||
+      /\b(bookstore|center|service|services|grill|house|church|shop|store|salon|restaurant|company|llc|inc)\b/i.test(last);
+    return business ? (first + ' ' + last).trim() : first;
+  }
+
+  function noteText() {
+    const t = note.totals, name = $('noteName').value.trim();
+    // If counting began partway through the period, say so instead of overstating it.
+    const when = state.since && note.start && state.since > note.start
+      ? 'since ' + fmtDate(state.since, { month: 'long', day: 'numeric' })
+      : PERIODS[note.days];
+    let split;
+    if (t.tag && t.link) split = ': ' + nf.format(t.tag) + ' from tag taps and ' + nf.format(t.link) + ' from shared links or QR codes.';
+    else if (t.all === 1) split = t.tag ? ', from a tag tap.' : ', from a shared link or QR code.';
+    else split = t.tag ? ', all from tag taps.' : ', all from shared links or QR codes.';
+    return 'Hi' + (name ? ' ' + name : '') + ', your card was opened ' + nf.format(t.all) + (t.all === 1 ? ' time ' : ' times ') + when + split;
+  }
+  function setNoteMsg(text, isErr) { const m = $('noteMsg'); m.textContent = text || ''; m.className = 'msg' + (isErr ? ' err' : ''); }
+  function writeNote() {
+    const ready = !!(note.totals && note.totals.all > 0);
+    $('noteText').value = ready ? noteText() : '';
+    ['noteText', 'noteSms', 'noteCopy'].forEach(id => { $(id).disabled = !ready; });
+  }
+  async function loadNoteCounts() {
+    const req = ++note.req;
+    note.days = parseInt($('noteRange').value, 10);
+    note.totals = null;
+    writeNote();
+    setNoteMsg('Loading…');
+    try {
+      const data = await api('/api/stats?card=' + encodeURIComponent(note.card) + '&days=' + note.days);
+      if (req !== note.req) return; // a newer card or period was picked meanwhile
+      note.totals = data.totals;
+      note.start = data.series.length ? data.series[0].date : null;
+      setNoteMsg(data.totals.all ? '' : 'No opens in this period, so there is nothing to write. Try a longer period.');
+      writeNote();
+    } catch (err) { if (req === note.req) setNoteMsg(err.message, true); }
+  }
+  async function openNote(card) {
+    note.card = card;
+    $('noteTitle').textContent = 'Write update: ' + card;
+    $('noteRange').value = String(state.days);
+    $('noteName').value = '';
+    const to = $('noteTo');
+    to.textContent = '';
+    to.appendChild(el('option', { value: '' }, 'Pick in texting app'));
+    $('notePanel').classList.remove('hidden');
+    $('notePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('noteTitle').focus({ preventScroll: true });
+    const counts = loadNoteCounts();
+    try {
+      const res = await fetch('/' + card + '/data.json', { cache: 'no-store' });
+      const d = res.ok ? await res.json() : {};
+      if (note.card !== card) return;
+      // Numbers on the card that can take a text, mobile first.
+      (d.phones || [])
+        .filter(p => p && p.number && !/fax|landline/i.test(p.type || ''))
+        .sort((a, b) => /mobile|cell/i.test(b.type || '') - /mobile|cell/i.test(a.type || ''))
+        .forEach((p, i) => to.insertBefore(el('option', { value: p.number.replace(/[^+\d]/g, '') }, (p.type ? p.type + ' ' : '') + p.number), to.children[i]));
+      to.selectedIndex = 0;
+      if (!$('noteName').value) $('noteName').value = greetingName(d);
+    } catch (e) { /* no card details: type the name and pick the contact by hand */ }
+    await counts;
+    if (note.card === card && note.totals) writeNote();
+  }
+  function closeNote() { note.req++; note.card = null; $('notePanel').classList.add('hidden'); }
+
+  async function copyNote() {
+    const box = $('noteText');
+    let ok = false;
+    try { await navigator.clipboard.writeText(box.value); ok = true; }
+    catch (e) { box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch (err) {} }
+    setNoteMsg(ok ? 'Copied. Paste it into a text or email.' : 'Could not copy. Select the note and copy it by hand.', !ok);
+  }
+  function textNote() {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    window.location.href = 'sms:' + $('noteTo').value + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent($('noteText').value);
   }
 
   function aggregate(series, gran) {
@@ -356,6 +508,11 @@
     $('tableToggle').setAttribute('aria-pressed', String(on));
   });
   window.addEventListener('resize', hideTip);
+  $('noteRange').addEventListener('change', loadNoteCounts);
+  $('noteName').addEventListener('input', () => { if (note.totals) writeNote(); });
+  $('noteCopy').addEventListener('click', copyNote);
+  $('noteSms').addEventListener('click', textNote);
+  $('noteClose').addEventListener('click', closeNote);
 
   // owner opt-out (read by assets/app.js and assets/property.js)
   try { $('optout').checked = localStorage.getItem('bh_owner') === '1'; } catch (e) {}
