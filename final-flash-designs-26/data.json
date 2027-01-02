@@ -2,7 +2,7 @@
   "prefix": "",
   "firstName": "Final Flash",
   "lastName": "Designs 26",
-  "title": "",
+  "title": "Ruben Rodriguez, Owner",
   "org": "",
   "tagline": "Custom apparel, 3D printing, and laser engraving services.",
   "about": "Custom apparel, 3D printing, and laser engraving services. DM to order or get a quote.",
@@ -21,18 +21,65 @@
     "youtube": ""
   },
   "payments": {
-    "cashapp": "",
-    "venmo": "",
+    "cashapp": "$flash6969",
+    "venmo": "Ruben-Rodriguez-196",
     "paypal": "",
     "zelle": ""
   },
   "notes": "",
-  "phones": [],
+  "phones": [
+    {
+      "type": "Work",
+      "number": "(484) 506-0747"
+    }
+  ],
   "emails": [],
   "websites": [],
   "calendlyUrl": "",
   "photoFile": "photo.jpg",
   "showQR": true,
   "accessToken": "le5d0ric",
-  "brand": "biz-final-flash-designs-26"
+  "brand": "biz-final-flash-designs-26",
+  "gallery": [
+    {
+      "photo": "photo1.jpg",
+      "caption": "3D printed chain"
+    },
+    {
+      "photo": "photo2.jpg",
+      "caption": "3D printed chain"
+    },
+    {
+      "photo": "photo3.jpg",
+      "caption": "3D printed figure"
+    },
+    {
+      "photo": "photo4.jpg",
+      "caption": "3D printed figure"
+    },
+    {
+      "photo": "photo5.jpg",
+      "caption": "Engraved crystal"
+    },
+    {
+      "photo": "photo10.jpg",
+      "caption": "Engraved crystal"
+    },
+    {
+      "photo": "photo6.jpg",
+      "caption": "3D pendants"
+    },
+    {
+      "photo": "photo7.jpg",
+      "caption": "3D pendants"
+    },
+    {
+      "photo": "photo8.jpg",
+      "caption": "Custom T-shirt"
+    },
+    {
+      "photo": "photo9.jpg",
+      "caption": "3D printed trays"
+    }
+  ]
 }
