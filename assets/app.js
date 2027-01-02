@@ -163,7 +163,7 @@
   let galleryItems = []; // shared with the lightbox below, so next/prev has something to navigate
 
   function renderGallery(d) {
-    const items = (d.gallery || []).filter(g => g.photo).slice(0, 10); // hard cap at 10, even if more sneak into the data
+    const items = (d.gallery || []).filter(g => g.photo).slice(0, 20); // hard cap at 20, even if more sneak into the data
     if (!items.length) return;
     galleryItems = items;
     document.getElementById('galleryGrid').innerHTML = items.map((g, i) => `

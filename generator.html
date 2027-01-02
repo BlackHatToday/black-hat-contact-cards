@@ -306,7 +306,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>Gallery (optional — up to 10 photos)</legend>
+      <legend>Gallery (optional — up to 20 photos)</legend>
       <div id="galleryList"></div>
       <button type="button" class="add-btn" id="addGalleryPhoto">+ Add Photo</button>
       <div class="hint">Work samples, family photos, whatever fits — each photo can have a short caption. Photos aren't uploaded here; just list the filename and place the actual file in this person's folder, same as the profile photo.</div>
@@ -760,7 +760,7 @@
   document.getElementById('addEmail').addEventListener('click', () => addEmailRow());
   document.getElementById('addWebsite').addEventListener('click', () => addWebsiteRow());
   document.getElementById('addGalleryPhoto').addEventListener('click', () => {
-    if (document.querySelectorAll('#galleryList .repeat-item').length >= 10) return;
+    if (document.querySelectorAll('#galleryList .repeat-item').length >= 20) return;
     addGalleryRow();
   });
   document.getElementById('addListing').addEventListener('click', () => addListingRow());
