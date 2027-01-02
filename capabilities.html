@@ -53,6 +53,11 @@
   }
   .pricing{ font-family:'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
   .footer-note{ color: var(--muted); font-size: 12px; }
+  .cta-btn{
+    display:block; max-width: 360px; margin: 16px auto 18px; padding: 15px 22px; border-radius: 12px;
+    background: var(--blue-bright); color:#0e1c2e; text-decoration:none;
+    font-family:'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 16px;
+  }
 
   .footer-qr{
     width: 84px; height: 84px; background: #fff; border-radius: 8px;
@@ -78,6 +83,7 @@
     .segment li::before{ color: #b8763f; }
     footer{ border-color: #ddd4c4; }
     .footer-note{ color: #6b6259; }
+    .cta-btn{ display:none; }
     .footer-contact{ color: #9c6535; }
     @page{ size: letter; margin: 0.5in; }
   }
@@ -152,6 +158,7 @@
   <footer>
     <div class="pricing">Cards or Bracelets $25 Personal / $50 Business</div>
     <div class="footer-note" style="margin-bottom:8px;">Ongoing support plans available for frequent updates</div>
+    <a class="cta-btn" href="/go/order">Get your card</a>
     <div class="footer-note">Scan to request yours, or reach out</div>
     <div class="footer-qr" id="footerQr"></div>
     <div class="footer-contact">(919) 594-7639 &middot; BlackHatToday@Gmail.com</div>
