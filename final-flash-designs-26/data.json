@@ -27,7 +27,12 @@
     "zelle": ""
   },
   "notes": "",
-  "phones": [],
+  "phones": [
+    {
+      "type": "Work",
+      "number": "(484) 506-0747"
+    }
+  ],
   "emails": [],
   "websites": [],
   "calendlyUrl": "",
