@@ -51,4 +51,46 @@ async function putFile(path, data, sha, message) {
   return true;
 }
 
-module.exports = { getFile, putFile };
+// One call to the GitHub API for this repo. Throws an error with .status on failure.
+async function call(method, path, payload) {
+  const { token, repo } = cfg();
+  const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+    method, headers: headers(token), body: payload ? JSON.stringify(payload) : undefined
+  });
+  if (!res.ok) {
+    const e = new Error(`GitHub request failed (${res.status})`);
+    e.status = res.status;
+    throw e;
+  }
+  return res.json();
+}
+
+// The newest commit on the live branch and the files at the top of the repo.
+// -> { commit, tree, entries: [{ path, type, sha }] }
+async function readTop() {
+  const { branch } = cfg();
+  const ref = await call('GET', `git/ref/heads/${encodeURIComponent(branch)}`);
+  const commit = await call('GET', `git/commits/${ref.object.sha}`);
+  const tree = await call('GET', `git/trees/${commit.tree.sha}`);
+  return { commit: ref.object.sha, tree: commit.tree.sha, entries: tree.tree };
+}
+const listTree = async sha => (await call('GET', `git/trees/${sha}`)).tree;
+
+// Stores one file's contents (base64) without putting it on any page yet.
+const storeBlob = async base64 => (await call('POST', 'git/blobs', { content: base64, encoding: 'base64' })).sha;
+
+// Adds files in ONE commit on top of `base` (from readTop). Each file is
+// { path, sha } for a stored blob or { path, content } for text.
+// Never forces: throws .status 422 if the branch moved since `base` was read.
+async function commitFiles(base, files, message) {
+  const { branch } = cfg();
+  const tree = await call('POST', 'git/trees', {
+    base_tree: base.tree,
+    tree: files.map(f => Object.assign({ path: f.path, mode: '100644', type: 'blob' }, f.sha ? { sha: f.sha } : { content: f.content }))
+  });
+  const commit = await call('POST', 'git/commits', { message, tree: tree.sha, parents: [base.commit] });
+  await call('PATCH', `git/refs/heads/${encodeURIComponent(branch)}`, { sha: commit.sha, force: false });
+  return commit.sha;
+}
+
+module.exports = { getFile, putFile, readTop, listTree, storeBlob, commitFiles };
